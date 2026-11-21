@@ -122,7 +122,10 @@ def render(metrics: dict) -> bytes:
 
     if count == 0:
         buf = io.BytesIO()
-        img.save(buf, format="WEBP", quality=80)
+        # Lossless: at 64x32 the file is ~2 KB, and lossy WebP tints pixels that
+        # were pure black (measured 159 of them at quality 80), which reads as
+        # stray lit LEDs and soft glyph edges on the panel.
+        img.save(buf, format="WEBP", lossless=True)
         return buf.getvalue()
 
     if count == 1:
@@ -167,5 +170,5 @@ def render(metrics: dict) -> bytes:
             draw.text((value_x, value_y), value, fill=COLOR_TEXT, font=value_font)
 
     buf = io.BytesIO()
-    img.save(buf, format="WEBP", quality=80)
+    img.save(buf, format="WEBP", lossless=True)
     return buf.getvalue()
