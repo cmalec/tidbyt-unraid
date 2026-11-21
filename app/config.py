@@ -5,6 +5,9 @@ UNRAID_URL = os.getenv("UNRAID_URL", "").rstrip("/")
 UNRAID_API_KEY = os.getenv("UNRAID_API_KEY", "")
 TIDBYT_DEVICE_ID = os.getenv("TIDBYT_DEVICE_ID", "")
 TIDBYT_API_KEY = os.getenv("TIDBYT_API_KEY", "")
+# Push target. Default is the Tidbyt cloud; point this at a Tronbyt server to
+# stay local, e.g. http://192.168.1.77:8010/v0
+TIDBYT_API_BASE = os.getenv("TIDBYT_API_BASE", "https://api.tidbyt.com/v0").rstrip("/")
 _update_interval_raw = os.getenv("UPDATE_INTERVAL", "3600")
 try:
     UPDATE_INTERVAL = int(_update_interval_raw)
